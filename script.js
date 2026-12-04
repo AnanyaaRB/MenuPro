@@ -4,26 +4,58 @@ const PRICE_VERSION_KEY = "menupro_prices_updated_v2";
 const IMAGE_VERSION_KEY = "menupro_selected_images_v1";
 
 const defaultData = {
-  categories: [
-    {
-      id: 1,
-      name: "Starters",
-      description: "Small bites to begin",
-      image: "https://i.pinimg.com/736x/40/57/2b/40572be91a8f338179d15e83f9ffa100.jpg"
-    },
-    {
-      id: 2,
-      name: "Main Course",
-      description: "Hearty signature dishes",
-      image: "https://dinnerideas.food/wp-content/uploads/2025/09/5d906e8e-f4a3-4a71-baaa-7d93f6c1431a___5d62429580c197c0a62e650938765aca-1.jpg"
-    },
-    {
-      id: 4,
-      name: "Beverage",
-      description: "Refreshing drinks",
-      image: "https://www.shutterstock.com/image-photo/artisan-coffee-drinks-latte-art-260nw-2715169949.jpg"
-    }
-  ],
+  
+categories: [
+  {
+    id: 1,
+    name: "Appetizers",
+    description: "Delicious bites to begin",
+    image: "https://i.pinimg.com/736x/40/57/2b/40572be91a8f338179d15e83f9ffa100.jpg"
+  },
+  {
+    id: 5,
+    name: "Soups & Salads",
+    description: "Fresh salads and comforting soups",
+    image: "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    id: 2,
+    name: "Main Course",
+    description: "Hearty signature dishes",
+    image: "https://dinnerideas.food/wp-content/uploads/2025/09/5d906e8e-f4a3-4a71-baaa-7d93f6c1431a___5d62429580c197c0a62e650938765aca-1.jpg"
+  },
+  {
+    id: 6,
+    name: "Pizzas",
+    description: "Freshly baked pizza favourites",
+    image: "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    id: 7,
+    name: "Burgers",
+    description: "Juicy and delicious burgers",
+    image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    id: 8,
+    name: "Desserts",
+    description: "A sweet finish to your meal",
+    image: "https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    id: 4,
+    name: "Beverages",
+    description: "Refreshing drinks",
+    image: "https://www.shutterstock.com/image-photo/artisan-coffee-drinks-latte-art-260nw-2715169949.jpg"
+  },
+  {
+    id: 9,
+    name: "Specials",
+    description: "Our chef's special selections",
+    image: "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=85"
+  }
+],
+
 
   items: [
     {
@@ -62,6 +94,7 @@ const defaultData = {
 
 // LOAD AND UPDATE SAVED DATA
 
+
 function loadData() {
   try {
     const saved = JSON.parse(localStorage.getItem(STORE_KEY));
@@ -85,22 +118,35 @@ function loadData() {
     const updateSelectedImages =
       localStorage.getItem(IMAGE_VERSION_KEY) !== "done";
 
-    const categories = (saved.categories || defaultData.categories)
-      .filter(c => c.id !== 3)
-      .map(c => {
-        const original = defaultData.categories.find(x => x.id === c.id);
+    // Preserve existing categories and add missing default categories.
+    const savedCategories = saved.categories || [];
 
-        return {
-          ...original,
-          ...c,
-          ...(c.id === 4 ? { name: "Beverage" } : {}),
-          image:
-            updateSelectedImages && selectedCategoryImages[c.id]
-              ? selectedCategoryImages[c.id]
-              : c.image || original?.image || ""
-        };
-      });
+    const categories = defaultData.categories.map(category => {
+      const existing = savedCategories.find(c => c.id === category.id);
 
+      return {
+        ...category,
+        ...(existing || {}),
+        name: category.name,
+        description: existing?.description || category.description,
+        image:
+          updateSelectedImages && selectedCategoryImages[category.id]
+            ? selectedCategoryImages[category.id]
+            : existing?.image || category.image
+      };
+    });
+
+    // Preserve custom categories created by the user.
+    savedCategories.forEach(category => {
+      if (
+        !categories.some(c => c.id === category.id) &&
+        category.id !== 3
+      ) {
+        categories.push(category);
+      }
+    });
+
+    // Preserve existing menu items and their images.
     const items = (saved.items || defaultData.items)
       .filter(i => ![102, 103, 104, 106].includes(i.id))
       .map(i => {
@@ -112,12 +158,15 @@ function loadData() {
           image:
             updateSelectedImages && selectedItemImages[i.id]
               ? selectedItemImages[i.id]
-              : i.image || original?.image || ""
+              : i.image || original?.image || "",
+          categoryId:
+            i.id === 101 ? 5 :
+            i.id === 105 ? 4 :
+            i.categoryId
         };
       });
 
     // Update old sample prices only once.
-
     if (localStorage.getItem(PRICE_VERSION_KEY) !== "done") {
       const updatedPrices = {
         101: { price: 149, specialPrice: "" },
