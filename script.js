@@ -8,19 +8,19 @@ const defaultData = {
       id: 1,
       name: "Starters",
       description: "Small bites to begin",
-      image: "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=85"
+      image: "https://i.pinimg.com/736x/40/57/2b/40572be91a8f338179d15e83f9ffa100.jpg"
     },
     {
       id: 2,
       name: "Main Course",
       description: "Hearty signature dishes",
-      image: "https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=900&q=85"
+      image: "https://dinnerideas.food/wp-content/uploads/2025/09/5d906e8e-f4a3-4a71-baaa-7d93f6c1431a___5d62429580c197c0a62e650938765aca-1.jpg"
     },
     {
       id: 4,
       name: "Beverage",
       description: "Refreshing drinks",
-      image: "https://images.unsplash.com/photo-1513558161293-cdabf7b8c2f9?auto=format&fit=crop&w=900&q=85"
+      image: "https://www.shutterstock.com/image-photo/artisan-coffee-drinks-latte-art-260nw-2715169949.jpg"
     }
   ],
 
@@ -34,7 +34,7 @@ const defaultData = {
       specialPrice: "",
       tags: ["Vegetarian", "Gluten-Free"],
       status: "Available",
-      image: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=900&q=85",
+      image: "https://natashaskitchen.com/wp-content/uploads/2023/02/House-Garden-Salad-5.jpg",
       popular: 28
     },
     {
@@ -46,7 +46,7 @@ const defaultData = {
       specialPrice: "",
       tags: ["Vegan", "Gluten-Free"],
       status: "Available",
-      image: "https://images.unsplash.com/photo-1513558161293-cdabf7b8c2f9?auto=format&fit=crop&w=900&q=85",
+      image: "https://i.imgur.com/VblgBXf.jpeg",
       popular: 24
     }
   ],
@@ -78,7 +78,7 @@ function loadData() {
           ...original,
           ...c,
           ...(c.id === 4 ? { name: "Beverage" } : {}),
-          image: c.image || original?.image || ""
+          image: original?.image || c.image || ""
         };
       });
 
@@ -90,7 +90,7 @@ function loadData() {
         return {
           ...original,
           ...i,
-          image: i.image || original?.image || ""
+          image: original?.image || i.image || ""
         };
       });
 
