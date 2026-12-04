@@ -1,6 +1,7 @@
 
 const STORE_KEY = "menupro_data_v1";
 const PRICE_VERSION_KEY = "menupro_prices_updated_v2";
+const IMAGE_VERSION_KEY = "menupro_selected_images_v1";
 
 const defaultData = {
   categories: [
@@ -65,9 +66,24 @@ function loadData() {
   try {
     const saved = JSON.parse(localStorage.getItem(STORE_KEY));
 
+    const selectedCategoryImages = {
+      1: "https://i.pinimg.com/736x/40/57/2b/40572be91a8f338179d15e83f9ffa100.jpg",
+      2: "https://dinnerideas.food/wp-content/uploads/2025/09/5d906e8e-f4a3-4a71-baaa-7d93f6c1431a___5d62429580c197c0a62e650938765aca-1.jpg",
+      4: "https://www.shutterstock.com/image-photo/artisan-coffee-drinks-latte-art-260nw-2715169949.jpg"
+    };
+
+    const selectedItemImages = {
+      101: "https://natashaskitchen.com/wp-content/uploads/2023/02/House-Garden-Salad-5.jpg",
+      105: "https://i.imgur.com/VblgBXf.jpeg"
+    };
+
     if (!saved) {
+      localStorage.setItem(IMAGE_VERSION_KEY, "done");
       return structuredClone(defaultData);
     }
+
+    const updateSelectedImages =
+      localStorage.getItem(IMAGE_VERSION_KEY) !== "done";
 
     const categories = (saved.categories || defaultData.categories)
       .filter(c => c.id !== 3)
@@ -78,7 +94,10 @@ function loadData() {
           ...original,
           ...c,
           ...(c.id === 4 ? { name: "Beverage" } : {}),
-          image: original?.image || c.image || ""
+          image:
+            updateSelectedImages && selectedCategoryImages[c.id]
+              ? selectedCategoryImages[c.id]
+              : c.image || original?.image || ""
         };
       });
 
@@ -90,7 +109,10 @@ function loadData() {
         return {
           ...original,
           ...i,
-          image: original?.image || i.image || ""
+          image:
+            updateSelectedImages && selectedItemImages[i.id]
+              ? selectedItemImages[i.id]
+              : i.image || original?.image || ""
         };
       });
 
@@ -122,6 +144,10 @@ function loadData() {
     };
 
     localStorage.setItem(STORE_KEY, JSON.stringify(loadedData));
+
+    if (updateSelectedImages) {
+      localStorage.setItem(IMAGE_VERSION_KEY, "done");
+    }
 
     return loadedData;
 
