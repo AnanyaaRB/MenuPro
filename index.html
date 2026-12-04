@@ -1,0 +1,701 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MenuPro restaurant menu management system">
+  <title>MenuPro | Restaurant Menu Management</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- LOGIN SCREEN -->
+
+  <div id="loginScreen" class="login-screen">
+    <div class="login-card">
+      <div class="brand-mark">M</div>
+      <p class="eyebrow">RESTAURANT MANAGEMENT</p>
+      <h1>Welcome to <span>MenuPro</span></h1>
+      <p class="muted">Your menu, beautifully organized.</p>
+
+      <div id="authForms">
+
+        <form id="loginForm">
+          <label for="loginEmail">Email address</label>
+          <input id="loginEmail" type="email" placeholder="Enter your email" required>
+
+          <label for="loginPassword">Password</label>
+          <div class="password-wrap">
+            <input id="loginPassword" type="password" placeholder="Enter your password" required>
+            <button type="button" class="password-toggle" data-password="loginPassword">Show</button>
+          </div>
+
+          <button class="btn primary full" type="submit">Login <span>→</span></button>
+
+          <p class="tiny muted">
+            <a href="#" id="showForgot">Forgot password?</a>
+          </p>
+
+          <p class="tiny muted">
+            Don't have an account?
+            <a href="#" id="showRegister">Register here</a>
+          </p>
+        </form>
+
+        <form id="forgotForm" class="hidden">
+          <h3>Reset Password</h3>
+
+          <label for="forgotEmail">Registered email</label>
+          <input id="forgotEmail" type="email" placeholder="Enter your registered email" required>
+
+          <label for="newPassword">New password</label>
+          <div class="password-wrap">
+            <input id="newPassword" type="password" minlength="6" placeholder="Minimum 6 characters" required>
+            <button type="button" class="password-toggle" data-password="newPassword">Show</button>
+          </div>
+
+          <button class="btn primary full" type="submit">Reset Password</button>
+
+          <p class="tiny muted">
+            Remember your password?
+            <a href="#" id="backToLogin">Back to Login</a>
+          </p>
+        </form>
+
+        <form id="registerForm" class="hidden">
+          <label for="registerName">Restaurant owner name</label>
+          <input id="registerName" type="text" placeholder="Enter your name" required>
+
+          <label for="registerEmail">Email address</label>
+          <input id="registerEmail" type="email" placeholder="Enter your email" required>
+
+          <label for="registerPassword">Create password</label>
+          <div class="password-wrap">
+            <input id="registerPassword" type="password" minlength="6" placeholder="Minimum 6 characters" required>
+            <button type="button" class="password-toggle" data-password="registerPassword">Show</button>
+          </div>
+
+          <button class="btn primary full" type="submit">Create account <span>→</span></button>
+
+          <p class="tiny muted">
+            Already have an account?
+            <a href="#" id="showLogin">Login here</a>
+          </p>
+        </form>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN APPLICATION -->
+
+  <div id="app" class="app-shell hidden">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar" id="sidebar">
+
+      <a class="brand" href="#" data-page="dashboard">
+        <span class="brand-mark small">M</span>
+        <span>menu<span class="brand-accent">pro</span><small>RESTAURANT STUDIO</small></span>
+      </a>
+
+      <div class="side-label">WORKSPACE</div>
+
+      <nav class="nav-list">
+        <button class="nav-link active" data-page="dashboard"><span>▦</span> Dashboard</button>
+        <button class="nav-link" data-page="profile"><span>🏪</span> Restaurant Profile</button>
+        <button class="nav-link" data-page="categories"><span>▤</span> Categories</button>
+        <button class="nav-link" data-page="items"><span>♨</span> Menu items</button>
+        <button class="nav-link" data-page="digital"><span>▣</span> Digital menu</button>
+        <button class="nav-link" data-page="pricing"><span>％</span> Pricing & offers</button>
+        <button class="nav-link" data-page="inventory"><span>▥</span> Inventory</button>
+        <button class="nav-link" data-page="analytics"><span>⌁</span> Analytics</button>
+        <button class="nav-link" data-page="reports"><span>▧</span> Reports</button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="help-card">
+          <div class="help-icon">✦</div>
+          <strong>Make every dish count.</strong>
+          <p>Keep your restaurant menu fresh and organized.</p>
+        </div>
+
+        <button class="nav-link logout" id="logoutBtn">
+          <span>↪</span> Log out
+        </button>
+      </div>
+
+    </aside>
+
+    <!-- MAIN AREA -->
+
+    <main class="main-area">
+
+      <header class="topbar">
+        <button class="icon-btn mobile-menu" id="mobileMenu" aria-label="Open navigation">☰</button>
+
+        <div>
+          <p class="eyebrow" id="topEyebrow">OVERVIEW</p>
+          <h2 id="topTitle">Dashboard</h2>
+        </div>
+
+        <div class="top-actions">
+          <span class="date-chip" id="todayDate"></span>
+          <div class="avatar" id="userAvatar">A</div>
+        </div>
+      </header>
+
+      <div class="content">
+
+        <!-- DASHBOARD -->
+
+        <section class="page active" id="page-dashboard">
+
+          <div class="welcome-banner">
+            <div>
+              <p class="eyebrow light">YOUR RESTAURANT AT A GLANCE</p>
+              <h1>A little more <em>delicious</em> every day.</h1>
+              <p>Manage your menu, track stock and keep your customers coming back.</p>
+              <button class="btn white" data-goto="items">Explore menu items <span>→</span></button>
+            </div>
+
+            <div class="banner-art" aria-hidden="true">
+              <div class="plate">🍝</div>
+              <span class="spark s1">✦</span>
+              <span class="spark s2">✧</span>
+              <span class="spark s3">✦</span>
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <article class="stat-card">
+              <div class="stat-icon peach">♨</div>
+              <p>Total menu items</p>
+              <strong id="statItems">0</strong>
+              <small>Across all categories</small>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-icon lavender">▤</div>
+              <p>Categories</p>
+              <strong id="statCategories">0</strong>
+              <small>Menu collections</small>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-icon mint">✓</div>
+              <p>Available items</p>
+              <strong id="statAvailable">0</strong>
+              <small>Ready to serve</small>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-icon yellow">!</div>
+              <p>Low stock alerts</p>
+              <strong id="statLow">0</strong>
+              <small>Needs your attention</small>
+            </article>
+          </div>
+
+          <div class="dashboard-grid">
+
+            <article class="panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">MENU SNAPSHOT</p>
+                  <h3>Popular picks</h3>
+                </div>
+                <button class="text-btn" data-goto="items">View all →</button>
+              </div>
+              <div id="popularList" class="popular-list"></div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">STOCK WATCH</p>
+                  <h3>Inventory alerts</h3>
+                </div>
+                <button class="text-btn" data-goto="inventory">Manage →</button>
+              </div>
+              <div id="alertList" class="alert-list"></div>
+            </article>
+
+          </div>
+
+          <article class="panel category-summary">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">YOUR COLLECTION</p>
+                <h3>Menu categories</h3>
+              </div>
+              <button class="btn outline small" data-goto="categories">Manage categories</button>
+            </div>
+            <div id="categoryChips" class="category-chips"></div>
+          </article>
+
+        </section>
+
+        <!-- RESTAURANT PROFILE - REDESIGNED -->
+
+        <section class="page" id="page-profile">
+
+          <div class="page-intro">
+            <div>
+              <p class="eyebrow">BUSINESS SETTINGS</p>
+              <h1>Restaurant Profile</h1>
+              <p class="muted">Create your restaurant's identity and manage your business information.</p>
+            </div>
+          </div>
+
+          <!-- COVER BANNER -->
+
+          <div class="profile-cover">
+            <div class="cover-content">
+              <span class="cover-tag">✦ YOUR RESTAURANT</span>
+              <h2 id="profileCoverName">Your Restaurant</h2>
+              <p>Great food begins with a great identity.</p>
+            </div>
+
+            <div class="cover-decoration">
+              <span>✦</span>
+              <span>✧</span>
+              <span>✦</span>
+            </div>
+          </div>
+
+          <!-- PROFILE FORM CARD -->
+
+          <div class="profile-main-card">
+
+            <!-- LOGO -->
+
+            <div class="profile-logo-section">
+
+              <div class="profile-logo" id="profileLogoPreview">
+                🍽️
+              </div>
+
+              <div class="profile-logo-info">
+                <h3>Restaurant logo</h3>
+                <p>Upload your restaurant logo to personalize your business profile.</p>
+
+                <label class="upload-logo-btn" for="restaurantLogo">
+                  ↑ Upload Logo
+                </label>
+
+                <input type="file" id="restaurantLogo" accept="image/*" hidden>
+
+                <small>Recommended: square image, JPG or PNG.</small>
+              </div>
+
+            </div>
+
+            <form id="profileForm">
+
+              <!-- BASIC INFORMATION -->
+
+              <div class="profile-section-heading">
+                <div>
+                  <span class="eyebrow">01 — BASIC INFORMATION</span>
+                  <h3>Restaurant details</h3>
+                  <p>Tell customers about your restaurant.</p>
+                </div>
+
+                <span class="profile-heading-icon">🏪</span>
+              </div>
+
+              <div class="form-grid">
+
+                <div>
+                  <label for="restaurantName">Restaurant name</label>
+                  <input id="restaurantName" type="text" placeholder="e.g. The Golden Spoon" required>
+                </div>
+
+                <div>
+                  <label for="restaurantType">Restaurant type</label>
+                  <select id="restaurantType" required>
+                    <option value="">Select restaurant type</option>
+                    <option>Fine Dining</option>
+                    <option>Casual Dining</option>
+                    <option>Fast Food</option>
+                    <option>Cafe</option>
+                    <option>Bakery</option>
+                    <option>Other</option>
+                  </select>
+                </div>
+
+                <div class="full-field">
+                  <label for="restaurantAddress">Restaurant address</label>
+                  <input id="restaurantAddress" type="text" placeholder="Enter your complete restaurant address" required>
+                </div>
+
+                <div>
+                  <label for="restaurantEmail">Business email</label>
+                  <input id="restaurantEmail" type="email" placeholder="restaurant@example.com" required>
+                </div>
+
+                <div>
+                  <label for="restaurantPhone">Contact number</label>
+                  <input id="restaurantPhone" type="tel" placeholder="+91 98765 43210" required>
+                </div>
+
+                <div class="full-field">
+                  <label for="restaurantWebsite">Website <span class="optional-text">OPTIONAL</span></label>
+                  <input id="restaurantWebsite" type="url" placeholder="https://yourrestaurant.com">
+                </div>
+
+              </div>
+
+              <div class="profile-divider"></div>
+
+              <!-- SOCIAL MEDIA -->
+
+              <div class="profile-section-heading">
+                <div>
+                  <span class="eyebrow">02 — ONLINE PRESENCE</span>
+                  <h3>Social media links</h3>
+                  <p>Connect your restaurant's online platforms.</p>
+                </div>
+
+                <span class="profile-heading-icon">🌐</span>
+              </div>
+
+              <div class="form-grid">
+
+                <div>
+                  <label for="restaurantInstagram">Instagram URL</label>
+                  <input id="restaurantInstagram" type="url" placeholder="https://instagram.com/">
+                </div>
+
+                <div>
+                  <label for="restaurantFacebook">Facebook URL</label>
+                  <input id="restaurantFacebook" type="url" placeholder="https://facebook.com/">
+                </div>
+
+              </div>
+
+              <div class="profile-divider"></div>
+
+              <!-- BUSINESS HOURS -->
+
+              <div class="profile-section-heading">
+                <div>
+                  <span class="eyebrow">03 — BUSINESS HOURS</span>
+                  <h3>Opening hours</h3>
+                  <p>Set your restaurant's regular operating hours.</p>
+                </div>
+
+                <span class="profile-heading-icon">🕒</span>
+              </div>
+
+              <div class="form-grid">
+
+                <div>
+                  <label for="restaurantOpening">Opening time</label>
+                  <input id="restaurantOpening" type="time">
+                </div>
+
+                <div>
+                  <label for="restaurantClosing">Closing time</label>
+                  <input id="restaurantClosing" type="time">
+                </div>
+
+              </div>
+
+              <!-- SAVE BUTTON -->
+
+              <div class="profile-save-area">
+                <span>✦ Your business information is saved on this device.</span>
+
+                <button type="submit" class="btn primary">
+                  Save Changes&nbsp; →
+                </button>
+              </div>
+
+            </form>
+
+          </div>
+
+        </section>
+
+        <!-- CATEGORIES -->
+
+        <section class="page" id="page-categories">
+          <div class="page-intro">
+            <div>
+              <p class="eyebrow">ORGANIZE YOUR MENU</p>
+              <h1>Categories</h1>
+              <p class="muted">Group dishes into collections that are easy to browse.</p>
+            </div>
+            <button class="btn primary" id="addCategoryBtn">＋ Add category</button>
+          </div>
+
+          <div id="categoryGrid" class="category-grid"></div>
+        </section>
+
+        <!-- MENU ITEMS -->
+
+        <section class="page" id="page-items">
+          <div class="page-intro">
+            <div>
+              <p class="eyebrow">YOUR RESTAURANT'S OFFERING</p>
+              <h1>Menu items</h1>
+              <p class="muted">Add, update and organize every delicious detail.</p>
+            </div>
+            <button class="btn primary" id="addItemBtn">＋ Add menu item</button>
+          </div>
+
+          <div class="toolbar">
+            <div class="search-wrap">
+              <span>⌕</span>
+              <input id="itemSearch" type="search" placeholder="Search dishes...">
+            </div>
+
+            <select id="categoryFilter">
+              <option value="all">All categories</option>
+            </select>
+
+            <select id="statusFilter">
+              <option value="all">All statuses</option>
+              <option>Available</option>
+              <option>Limited Stock</option>
+              <option>Out of Stock</option>
+            </select>
+          </div>
+
+          <div id="menuItemGrid" class="menu-item-grid"></div>
+        </section>
+
+        <!-- DIGITAL MENU -->
+
+        <section class="page" id="page-digital">
+          <div class="page-intro">
+            <div>
+              <p class="eyebrow">CUSTOMER-FACING VIEW</p>
+              <h1>Digital menu</h1>
+              <p class="muted">A clean menu preview your customers can browse.</p>
+            </div>
+            <span class="live-pill"><i></i> Live preview</span>
+          </div>
+
+          <div class="digital-shell">
+            <div class="digital-header">
+              <span class="eyebrow">WELCOME TO</span>
+              <h2 id="digitalRestaurantName">The Little Table</h2>
+              <p>Good food. Good mood.</p>
+            </div>
+
+            <div class="digital-controls" id="digitalCategories"></div>
+            <div id="digitalMenuGrid" class="digital-menu-grid"></div>
+          </div>
+        </section>
+
+        <!-- PRICING -->
+
+        <section class="page" id="page-pricing">
+          <div class="page-intro">
+            <div>
+              <p class="eyebrow">SMARTER PRICE MANAGEMENT</p>
+              <h1>Pricing & offers</h1>
+              <p class="muted">Review item prices and add special offer prices.</p>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ITEM</th>
+                    <th>REGULAR PRICE</th>
+                    <th>SPECIAL PRICE</th>
+                    <th>OFFER</th>
+                    <th>ACTION</th>
+                  </tr>
+                </thead>
+                <tbody id="pricingTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- INVENTORY -->
+
+        <section class="page" id="page-inventory">
+          <div class="page-intro">
+            <div>
+              <p class="eyebrow">KNOW WHAT'S IN THE KITCHEN</p>
+              <h1>Inventory</h1>
+              <p class="muted">Monitor ingredient stock and reorder before you run out.</p>
+            </div>
+            <button class="btn primary" id="addStockBtn">＋ Add ingredient</button>
+          </div>
+
+          <div class="stats-grid compact">
+            <article class="stat-card">
+              <p>Tracked ingredients</p>
+              <strong id="stockCount">0</strong>
+            </article>
+
+            <article class="stat-card">
+              <p>Low stock</p>
+              <strong id="stockLow">0</strong>
+            </article>
+
+            <article class="stat-card">
+              <p>Out of stock</p>
+              <strong id="stockOut">0</strong>
+            </article>
+          </div>
+
+          <div class="panel">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>INGREDIENT</th>
+                    <th>QUANTITY</th>
+                    <th>REORDER LEVEL</th>
+                    <th>STATUS</th>
+                    <th>ACTION</th>
+                  </tr>
+                </thead>
+                <tbody id="inventoryTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ANALYTICS -->
+
+        <section class="page" id="page-analytics">
+          <div class="page-intro">
+            <div>
+              <p class="eyebrow">UNDERSTAND YOUR MENU</p>
+              <h1>Menu analytics</h1>
+              <p class="muted">A simple overview of your menu mix and item availability.</p>
+            </div>
+          </div>
+
+          <div class="analytics-grid">
+            <article class="panel">
+              <p class="eyebrow">ITEMS BY CATEGORY</p>
+              <h3>Menu distribution</h3>
+              <div id="categoryBars" class="bar-chart"></div>
+            </article>
+
+            <article class="panel">
+              <p class="eyebrow">MENU HEALTH</p>
+              <h3>Availability breakdown</h3>
+              <div id="availabilityChart" class="availability-chart"></div>
+            </article>
+          </div>
+
+          <div class="panel">
+            <p class="eyebrow">QUICK INSIGHT</p>
+            <h3 id="insightTitle">Your menu is taking shape</h3>
+            <p class="muted" id="insightText">Add menu items to see useful menu insights here.</p>
+          </div>
+        </section>
+
+        <!-- REPORTS -->
+
+        <section class="page" id="page-reports">
+          <div class="page-intro">
+            <div>
+              <p class="eyebrow">YOUR MENU, SUMMARIZED</p>
+              <h1>Reports</h1>
+              <p class="muted">Generate a snapshot of your menu and inventory.</p>
+            </div>
+            <button class="btn primary" id="exportReportBtn">↓ Export CSV</button>
+          </div>
+
+          <div class="stats-grid">
+            <article class="stat-card">
+              <p>Menu items</p>
+              <strong id="reportItems">0</strong>
+            </article>
+
+            <article class="stat-card">
+              <p>Categories</p>
+              <strong id="reportCategories">0</strong>
+            </article>
+
+            <article class="stat-card">
+              <p>Inventory records</p>
+              <strong id="reportStock">0</strong>
+            </article>
+
+            <article class="stat-card">
+              <p>Unavailable items</p>
+              <strong id="reportUnavailable">0</strong>
+            </article>
+          </div>
+
+          <div class="panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">REPORT PREVIEW</p>
+                <h3>Menu summary</h3>
+              </div>
+              <span class="date-chip" id="reportDate"></span>
+            </div>
+
+            <div id="reportSummary" class="report-summary"></div>
+          </div>
+        </section>
+
+      </div>
+
+      <footer class="footer">
+        <span>© 2026 MenuPro</span>
+        <span>Made with care for better dining experiences.</span>
+      </footer>
+
+    </main>
+  </div>
+
+  <!-- EDITOR MODAL -->
+
+  <div class="modal-backdrop hidden" id="modalBackdrop">
+
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+
+      <div class="modal-heading">
+        <div>
+          <p class="eyebrow">MENUPRO EDITOR</p>
+          <h2 id="modalTitle">Add item</h2>
+        </div>
+
+        <button class="icon-btn" id="closeModal" aria-label="Close">×</button>
+      </div>
+
+      <form id="editorForm">
+        <div id="editorFields" class="form-grid"></div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn outline" id="cancelModal">Cancel</button>
+          <button type="submit" class="btn primary">Save changes</button>
+        </div>
+      </form>
+
+    </div>
+  </div>
+
+  <!-- TOAST -->
+
+  <div id="toast" class="toast" role="status"></div>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
