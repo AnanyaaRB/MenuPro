@@ -17,14 +17,8 @@ const defaultData = {
       image: "https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=900&q=85"
     },
     {
-      id: 3,
-      name: "Desserts",
-      description: "A sweet finish",
-      image: "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=900&q=85"
-    },
-    {
       id: 4,
-      name: "Beverages",
+      name: "Beverage",
       description: "Refreshing drinks",
       image: "https://images.unsplash.com/photo-1513558161293-cdabf7b8c2f9?auto=format&fit=crop&w=900&q=85"
     }
@@ -44,42 +38,6 @@ const defaultData = {
       popular: 28
     },
     {
-      id: 102,
-      name: "Creamy Alfredo Pasta",
-      description: "Silky parmesan cream sauce with fresh herbs.",
-      categoryId: 2,
-      price: 249,
-      specialPrice: 219,
-      tags: ["Vegetarian"],
-      status: "Available",
-      image: "https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=900&q=85",
-      popular: 42
-    },
-    {
-      id: 103,
-      name: "Classic Margherita Pizza",
-      description: "Tomato, mozzarella and fragrant basil.",
-      categoryId: 2,
-      price: 229,
-      specialPrice: "",
-      tags: ["Vegetarian"],
-      status: "Available",
-      image: "https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&fit=crop&w=900&q=85",
-      popular: 35
-    },
-    {
-      id: 104,
-      name: "Chocolate Lava Cake",
-      description: "Warm chocolate cake with a molten centre.",
-      categoryId: 3,
-      price: 129,
-      specialPrice: "",
-      tags: ["Vegetarian"],
-      status: "Limited Stock",
-      image: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=900&q=85",
-      popular: 31
-    },
-    {
       id: 105,
       name: "Fresh Lemonade",
       description: "Freshly squeezed lemons with a hint of mint.",
@@ -90,18 +48,6 @@ const defaultData = {
       status: "Available",
       image: "https://images.unsplash.com/photo-1513558161293-cdabf7b8c2f9?auto=format&fit=crop&w=900&q=85",
       popular: 24
-    },
-    {
-      id: 106,
-      name: "Mushroom Soup",
-      description: "Slow-simmered mushrooms with a touch of cream.",
-      categoryId: 1,
-      price: 119,
-      specialPrice: "",
-      tags: ["Vegetarian"],
-      status: "Out of Stock",
-      image: "https://images.unsplash.com/photo-1476718406336-bb5a9690ee2a?auto=format&fit=crop&w=900&q=85",
-      popular: 16
     }
   ],
 
@@ -123,46 +69,37 @@ function loadData() {
       return structuredClone(defaultData);
     }
 
-    const categories = (saved.categories || defaultData.categories).map(c => {
-      const original = defaultData.categories.find(x => x.id === c.id);
+    const categories = (saved.categories || defaultData.categories)
+      .filter(c => c.id !== 3)
+      .map(c => {
+        const original = defaultData.categories.find(x => x.id === c.id);
 
-      return {
-        ...original,
-        ...c,
-        image: c.image || original?.image || ""
-      };
-    });
+        return {
+          ...original,
+          ...c,
+          ...(c.id === 4 ? { name: "Beverage" } : {}),
+          image: c.image || original?.image || ""
+        };
+      });
 
-    const items = (saved.items || defaultData.items).map(i => {
-      const original = defaultData.items.find(x => x.id === i.id);
+    const items = (saved.items || defaultData.items)
+      .filter(i => ![102, 103, 104, 106].includes(i.id))
+      .map(i => {
+        const original = defaultData.items.find(x => x.id === i.id);
 
-      return {
-        ...original,
-        ...i,
-        image: i.image || original?.image || ""
-      };
-    });
-
-    // Fix duplicate images for the two default menu items.
-
-    const lemonade = items.find(i => i.id === 105);
-    const soup = items.find(i => i.id === 106);
-
-    if (lemonade && soup && lemonade.image === soup.image) {
-      lemonade.image = defaultData.items.find(i => i.id === 105).image;
-      soup.image = defaultData.items.find(i => i.id === 106).image;
-    }
+        return {
+          ...original,
+          ...i,
+          image: i.image || original?.image || ""
+        };
+      });
 
     // Update old sample prices only once.
 
     if (localStorage.getItem(PRICE_VERSION_KEY) !== "done") {
       const updatedPrices = {
         101: { price: 149, specialPrice: "" },
-        102: { price: 249, specialPrice: 219 },
-        103: { price: 229, specialPrice: "" },
-        104: { price: 129, specialPrice: "" },
-        105: { price: 79, specialPrice: "" },
-        106: { price: 119, specialPrice: "" }
+        105: { price: 79, specialPrice: "" }
       };
 
       items.forEach(item => {
